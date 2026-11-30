@@ -219,8 +219,8 @@ nav{border-top:0;box-shadow:0 -4px 20px rgba(52,195,168,.14);border-radius:22px 
 --p1:#ffe2d5;--p2:#d3f4e8;--p3:#fff0bf;--p4:#d9e8ff;--p5:#e5ddff;--p6:#ffdae8;--r:20px}
 html{-webkit-tap-highlight-color:transparent}
 *{font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',Roboto,system-ui,sans-serif}
-::selection{background:color-mix(in srgb,var(--ac) 25%,transparent)}
-body{background:radial-gradient(ellipse 80% 340px at 0% 0%,color-mix(in srgb,var(--ac) 11%,transparent),transparent) no-repeat,var(--bg);color:var(--tx);padding-bottom:116px;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(52,195,168,0.25);background:color-mix(in srgb,var(--ac) 25%,transparent)}
+body{background:radial-gradient(ellipse 80% 340px at 0% 0%,rgba(52,195,168,0.11),transparent) no-repeat,var(--bg);background:radial-gradient(ellipse 80% 340px at 0% 0%,color-mix(in srgb,var(--ac) 11%,transparent),transparent) no-repeat,var(--bg);color:var(--tx);padding-bottom:116px;-webkit-font-smoothing:antialiased}
 h2.ph{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:10px 2px 18px}
 h3{font-size:16px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px}
 .mut,small{color:var(--mut)}
@@ -237,20 +237,20 @@ details.dt{border:0;border-radius:var(--r);box-shadow:var(--sh)}
 .btn{border:1px solid var(--ln);background:var(--card);border-radius:14px;padding:10px 16px;font-weight:700;font-size:14px;transition:transform .12s,background .15s}
 .btn:active{transform:scale(.97)}
 .pk,.mt,.yl,.sk{border-color:transparent}
-.pri{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--ac) 85%,transparent)}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 8px 18px -8px rgba(52,195,168,0.85);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--ac) 85%,transparent)}
 .btn.on{background:var(--ac);border-color:var(--ac);color:#fff}
 :where(button,a,summary,[tabindex]):focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
 /* input */
 input,select,textarea{border:1.5px solid transparent;background:#eef0f6;border-radius:14px;padding:11px 14px;transition:box-shadow .15s,background .15s,border-color .15s}
-input:focus,select:focus,textarea:focus{outline:0;background:#fff;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 16%,transparent)}
+input:focus,select:focus,textarea:focus{outline:0;background:#fff;border-color:var(--ac);box-shadow:0 0 0 4px rgba(52,195,168,0.16);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 16%,transparent)}
 input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--ac)}
 input[type=range]:focus{box-shadow:none}
 
 /* navigasi melayang */
 nav{left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 24px),520px);padding:6px;gap:2px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:0;border-radius:28px;box-shadow:0 14px 34px -10px rgba(16,24,40,.3),0 0 0 1px rgba(16,24,40,.05)}
 nav button{padding:9px 0 8px;border-radius:22px;font-size:10.5px;font-weight:700;transition:background .2s,color .2s}
-nav button.on{background:var(--ac);color:#fff;box-shadow:0 8px 16px -8px color-mix(in srgb,var(--ac) 90%,transparent)}
+nav button.on{background:var(--ac);color:#fff;box-shadow:0 8px 16px -8px rgba(52,195,168,0.9);box-shadow:0 8px 16px -8px color-mix(in srgb,var(--ac) 90%,transparent)}
 nav svg{width:21px;height:21px}
 
 /* beranda */
@@ -258,12 +258,12 @@ nav svg{width:21px;height:21px}
 .ck{font-size:52px;font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
 .ck small{font-size:22px;font-weight:700;letter-spacing:0;color:var(--mut)}
 .cdd{font-weight:600;color:var(--mut);margin-top:8px}
-#dz{border:1.5px dashed color-mix(in srgb,var(--ac) 45%,transparent)}
+#dz{border:1.5px dashed rgba(52,195,168,0.45);border:1.5px dashed color-mix(in srgb,var(--ac) 45%,transparent)}
 .stat{gap:10px}.sc{border-radius:18px;padding:13px 4px;font-size:11.5px;font-weight:700;color:var(--tx)}
 .sc .big{font-size:24px;font-weight:800;letter-spacing:-.03em}
 .sh b{font-weight:800}.dot{width:12px;height:12px;border-radius:5px}
 .pill{background:var(--acs);color:var(--ac);font-weight:800}
-.pb{height:8px;background:#e8ebf3;border-radius:99px}.pb i{border-radius:99px;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#fff))}
+.pb{height:8px;background:#e8ebf3;border-radius:99px}.pb i{border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac));background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#fff))}
 
 /* sampul buku: punggung buku halus */
 .cov2,.cov,.cvb{box-shadow:inset 2px 0 0 rgba(255,255,255,.28),inset 7px 0 9px -6px rgba(0,0,0,.3),0 12px 22px -10px rgba(16,24,40,.45)}
@@ -281,7 +281,7 @@ nav svg{width:21px;height:21px}
 
 /* cari */
 .sbx{border:0;border-radius:18px;box-shadow:var(--sh);padding:0 6px 0 16px}
-.sbx:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent),var(--sh)}
+.sbx:focus-within{box-shadow:0 0 0 3px rgba(52,195,168,0.3),var(--sh);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent),var(--sh)}
 .sbx .go{color:#fff;border-radius:14px;padding:10px 18px}
 .sgp{border:0;border-radius:20px;box-shadow:0 18px 40px -12px rgba(16,24,40,.3)}
 .sgh{text-transform:none;letter-spacing:0;font-size:12px}
@@ -358,7 +358,7 @@ body.reading::before,body.reading::after{display:none}
 #app>.card.fire{border-radius:42px 42px 42px 14px}
 #app>.card.plc{border-radius:42px 14px 42px 42px}
 .card>h3:first-child::before,.card>.sh>h3::before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ac);vertical-align:1px}
-#dz{border:1.5px dashed color-mix(in srgb,var(--ac) 50%,transparent);box-shadow:none;padding-right:80px;border-radius:36px}
+#dz{border:1.5px dashed rgba(52,195,168,0.5);border:1.5px dashed color-mix(in srgb,var(--ac) 50%,transparent);box-shadow:none;padding-right:80px;border-radius:36px}
 #dz::after{content:'📖';left:auto;right:18px;top:16px;bottom:auto;width:auto;height:auto;background:none;opacity:1;font-size:38px;border-radius:0;animation:bob2 4s ease-in-out infinite}
 
 /* tombol & input */
@@ -391,7 +391,7 @@ nav button:active{transform:scale(.88)}
 nav button.on{background:none;color:#fff;box-shadow:none}
 nav button.on svg{animation:navpop .55s var(--spring)}
 @keyframes navpop{0%{transform:scale(.6) translateY(5px)}60%{transform:scale(1.25) translateY(-3px)}100%{transform:none}}
-#nvi{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:22px;background:var(--ac);transition:transform .5s cubic-bezier(.34,1.35,.5,1),width .5s var(--soft);box-shadow:0 8px 16px -8px color-mix(in srgb,var(--ac) 90%,transparent);pointer-events:none}
+#nvi{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:22px;background:var(--ac);transition:transform .5s cubic-bezier(.34,1.35,.5,1),width .5s var(--soft);box-shadow:0 8px 16px -8px rgba(52,195,168,0.9);box-shadow:0 8px 16px -8px color-mix(in srgb,var(--ac) 90%,transparent);pointer-events:none}
 
 /* ubin statistik: bentuk bermacam-macam */
 .sc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:88px;position:relative}
@@ -478,8 +478,8 @@ body::before{opacity:.5}body::after{opacity:.28}
 .shl{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 14px;margin:0 -2px;scrollbar-width:none;scroll-snap-type:x proximity}.shl::-webkit-scrollbar{display:none}
 .shl button{flex:0 0 auto;border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:13.5px;background:#eef0f6;cursor:pointer;white-space:nowrap;scroll-snap-align:start;transition:transform .35s var(--spring),background .2s}
 .shl button:active{transform:scale(.94)}
-.shl button.on{background:var(--ac);color:#fff;box-shadow:0 8px 16px -8px color-mix(in srgb,var(--ac) 85%,transparent)}
-.shl button.shn{background:none;box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--ac) 55%,transparent);color:var(--ac)}
+.shl button.on{background:var(--ac);color:#fff;box-shadow:0 8px 16px -8px rgba(52,195,168,0.85);box-shadow:0 8px 16px -8px color-mix(in srgb,var(--ac) 85%,transparent)}
+.shl button.shn{background:none;box-shadow:none;border:1.5px dashed rgba(52,195,168,0.55);border:1.5px dashed color-mix(in srgb,var(--ac) 55%,transparent);color:var(--ac)}
 .tools select{flex:1 1 130px}
 .cd.g i::after{content:'★';color:#ff9f43;margin-left:2px;font-size:9px}
 .cdt{margin-top:16px;padding-top:16px}
@@ -511,7 +511,7 @@ body::before{opacity:.5}body::after{opacity:.28}
 .amc{position:relative;border:0;border-radius:22px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#f0f2f8;cursor:pointer;min-width:0;transition:transform .35s var(--spring),background .25s,box-shadow .25s}
 .amc b{font-size:12px;line-height:1.2;text-align:center}.ame{font-size:28px;line-height:1}
 .amc:active{transform:scale(.93)}
-.amc.on{background:var(--ac);color:#fff;box-shadow:0 12px 22px -10px color-mix(in srgb,var(--ac) 90%,transparent)}
+.amc.on{background:var(--ac);color:#fff;box-shadow:0 12px 22px -10px rgba(52,195,168,0.9);box-shadow:0 12px 22px -10px color-mix(in srgb,var(--ac) 90%,transparent)}
 .eq{position:absolute;top:9px;right:10px;display:none;gap:2px;align-items:flex-end;height:10px}.eq u{display:block;width:3px;background:#fff;border-radius:2px;animation:eq .9s ease-in-out infinite}.eq u:nth-child(2){animation-delay:-.3s}.eq u:nth-child(3){animation-delay:-.6s}.amc.on .eq{display:flex}
 @keyframes eq{0%,100%{height:3px}50%{height:10px}}
 .amx{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
@@ -604,7 +604,7 @@ html{background:#fff;min-height:100%}
 body{min-height:100vh;min-height:-webkit-fill-available}
 .modal,#lay,.pgl,.ov{top:0;right:0;bottom:0;left:0}
 .rvh::before{top:-20px;right:-20px;bottom:-20px;left:-20px}
-@supports not (aspect-ratio:1){.cov2{height:0;padding-bottom:140%}.ug-c,.cl{height:0;padding-bottom:100%}}
+@supports not (aspect-ratio:1){.cov2{height:0;padding-bottom:140%}.ug-c,.cl{height:0;padding-bottom:100%}.ring{height:min(240px,70vw)}}
 /* bintang 3D lucu */
 .sr{gap:4px;align-items:center}
 .sx{--s:44px;position:relative;display:inline-block;width:var(--s);height:var(--s);font-size:0;line-height:0;color:transparent;cursor:pointer;perspective:240px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -625,6 +625,7 @@ body{min-height:100vh;min-height:-webkit-fill-available}
 @keyframes sxtw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(25deg)}}
 @media(prefers-reduced-motion:reduce){.sx.on .si,.sx.on::after,.sx.pop{animation:none}.sx.on::after{opacity:1}}
 /* Tanya AI */
+.k2{display:block;margin:10px 0 0}.k2 .btn{display:block;width:100%;margin:0 0 8px;padding:12px 10px;text-align:center;font-size:15px}.kd .btn.sk,.k2 .btn.sk{background:var(--p4);border-color:transparent}.kd .btn.yl,.k2 .btn.yl{background:var(--p3);border-color:transparent}.kd .btn.mt{background:var(--p2);border-color:transparent}
 .ab{border-radius:16px;padding:9px 13px;margin:7px 0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 .ab.u{background:var(--ac);color:#fff;margin-left:34px;border-bottom-right-radius:5px}
 .ab.a{background:var(--acs);margin-right:12px;border-bottom-left-radius:5px}
@@ -916,7 +917,7 @@ const AN=()=>A[pg]||(A[pg]=[]),clamp=v=>Math.max(0,Math.min(.97,v));
 async function open_(id){bk=S.books.find(x=>x.id==id);const f=await fget(id);if(!f){toast('File PDF tidak ditemukan. Unggah ulang lewat Pilih PDF, atau pulihkan dari file di Pengaturan.');return}
 view='read';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v=='read'));$('app').innerHTML='<p class="mut">Memuat…</p>';bookSnd('open');
 if(!bk.cover){const m=await meta(f);bk.cover=m.c}
-try{pdf=await (await PLIB()).getDocument({data:await f.arrayBuffer()}).promise}catch(e){$('app').innerHTML='<div class="card"><b>Gagal membuka PDF</b><p class="mut">'+esc((e&&e.message)||e)+'</p><button class="btn" id="rb0">Kembali</button></div>';$('rb0').onclick=()=>go('read');return}
+try{pdf=await (await PLIB()).getDocument({data:await f.arrayBuffer()}).promise}catch(e){$('app').innerHTML='<div class="card"><b>Gagal membuka PDF</b><p class="mut">'+esc((e&&e.message)||e)+'</p>'+(/pustaka PDF/.test(String((e&&e.message)||e))?'<p class="mut">Pembaca PDF butuh iOS 15.4 ke atas (atau Chrome/WebView Android versi 98+). Perbarui sistem atau browser, lalu coba lagi. Bagian lain aplikasi tetap bisa dipakai.</p>':'')+'<button class="btn" id="rb0">Kembali</button></div>';$('rb0').onclick=()=>go('read');return}
 if(bk.status=='belum'){bk.status='baca';bk.start=new Date().toISOString().slice(0,10)}
 bk.n=pdf.numPages;bk.lr=Date.now();save();A=S.an[id]=S.an[id]||{};pg=Math.min(bk.last||1,pdf.numPages);CR=null;
 tool='sel';sel=null;col=S.st.hc;fnt=S.st.font;Z.h=S.st.zh;Z.m=S.st.zm;Z.t=S.st.zt;document.body.classList.add('reading');document.body.classList.add('hide');wake(S.st.wake);scrollTo(0,0);vm='';SL=[];lastSig='';CG=null;CS=null;POS=null;rpg=0;ui();if(!S.st.rh){S.st.rh=1;save();setTimeout(()=>toast('Ketuk kiri/kanan untuk balik halaman, ketuk tengah untuk menu'),700)}}
@@ -1774,12 +1775,12 @@ function kSet0(){if(!KW)KW={w:'',s:'',lg:'en',d:null,tr:null,st:'',sr:''};opts()
 const inV=w=>S.vocab.some(x=>x.w.toLowerCase()==String(w).toLowerCase());
 function kHTML(){const k=KW,e=esc;let h=`<div class="kd"><div class="sh"><b>📖 Kamus pintar</b><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn" id="kv">Kosakata (${S.vocab.length})</button><button class="btn pri" id="kdn">Selesai</button></span></div><div class="row" style="flex-wrap:nowrap;gap:6px"><input id="kin" placeholder="Ketuk kata di halaman, atau ketik di sini" value="${e(k?k.w:'')}" style="margin:0"><button class="btn sk" id="kgo">Cari</button></div>`;
 if(k&&k.note)h+=`<small class="mut">${e(k.note)}</small>`;if(k&&k.ocr)h+=`<div class="row" style="margin:6px 0"><button class="btn mt" id="kocr">🔍 Baca halaman ini dengan OCR</button></div>`;
-const two=`<button class="btn sk" id="ktg">🌐 G-Translate</button><button class="btn yl" id="kai">🤖 Tanya AI</button>`;
-if(!k||!k.w)return h+`${k&&k.note?'':'<small class="mut">Ketuk kata apa pun di halaman buku, artinya langsung muncul di sini. Kalau halamannya foto/scan, tulisannya dibaca otomatis; atau ketik katanya sendiri.</small>'}<div class="row" style="gap:6px;margin-top:6px">${two}</div></div>`;
+const two=`<div class="k2"><button class="btn sk" id="ktg">🌐 G-Translate</button><button class="btn yl" id="kai">🤖 Tanya AI</button></div>`;
+if(!k||!k.w)return h+`${k&&k.note?'':'<small class="mut">Ketuk kata apa pun di halaman buku, artinya langsung muncul di sini. Kalau halamannya foto/scan, tulisannya dibaca otomatis; atau ketik katanya sendiri.</small>'}${two}</div>`;
 const en=k.lg=='en',q=encodeURIComponent(k.w);
 h+=`<div class="kw"><b>${e(k.w)}</b>${k.d&&k.d.ph?` <small>${e(k.d.ph)}</small>`:''} <button class="btn" id="klg" style="padding:2px 10px;font-size:12px">${en?'Inggris':'Indonesia'} ⇄</button></div>`;
 if(k.st=='load')h+='<small class="mut">Mencari…</small>';else{if(k.tr)h+=`<div class="kt">→ <b>${e(k.tr)}</b> <small>(${en?'Indonesia':'Inggris'})</small></div>`;if(k.d){if(k.d.base)h+=`<small class="mut">bentuk dasar: ${e(k.d.base)}</small>`;h+=k.d.ms.map(m=>`<div class="km"><i>${e(m[0])}</i> ${e(m[1])}</div>`).join('')}if(k.st=='err')h+='<small class="mut">Belum ketemu di kamus online (butuh internet). Coba G-Translate atau Tanya AI.</small>'}
-h+=`<div class="row" style="gap:6px;margin-top:6px">${two}<button class="btn mt" id="ksv">${inV(k.w)?'✓ Tersimpan':'☆ Simpan kata'}</button></div><div class="row" style="gap:6px;margin-top:2px"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('arti '+k.w)}">Google</a><a class="btn" target="_blank" rel="noopener" href="${en?'https://www.merriam-webster.com/dictionary/'+q:'https://kbbi.kemdikbud.go.id/entri/'+q}">${en?'Kamus Inggris':'KBBI'}</a></div></div>`;return h}
+h+=`${two}<div class="row" style="gap:6px;margin-top:6px"><button class="btn mt" id="ksv">${inV(k.w)?'✓ Tersimpan':'☆ Simpan kata'}</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('arti '+k.w)}">Google</a><a class="btn" target="_blank" rel="noopener" href="${en?'https://www.merriam-webster.com/dictionary/'+q:'https://kbbi.kemdikbud.go.id/entri/'+q}">${en?'Kamus Inggris':'KBBI'}</a></div></div>`;return h}
 function kPaint(pop){pop.innerHTML=kHTML();const g=id=>pop.querySelector('#'+id),k=KW;
 const go=()=>{const v=g('kin').value.trim().slice(0,80);if(v)kSet({w:v,s:'',lg:k&&k.w&&v.toLowerCase()==k.w.toLowerCase()?k.lg:undefined})};
 if(g('kocr'))g('kocr').onclick=kOcrPage;g('kgo').onclick=go;g('kin').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}};g('kdn').onclick=()=>{tool='sel';sel=null;ptr();opts();draw()};g('kv').onclick=kVocab;
@@ -1811,7 +1812,7 @@ us=['https://gen.pollinations.ai/text/'+encodeURIComponent(pr)+'?model=openai&sy
 for(const u of us){const c=new AbortController(),t=setTimeout(()=>c.abort(),28000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)continue;const tx=(await r.text()).trim();if(tx.length>1&&!/^[{<]/.test(tx))return tx}catch(e){}finally{clearTimeout(t)}}return null}
 function aiModal(k,txt){const md=document.createElement('div');md.className='modal';const word=(txt||(k&&k.w)||'').trim(),sent=k&&k.s&&(!txt||txt==k.w)&&k.s!=word?k.s:'',H=[],
 ctx=word?(sent?`Kata: "${word}"\nKalimat di buku: "${sent}"`:`Teks: "${word}"`):'',
-CH=[['Artinya apa?','Apa arti dan kelas kata dari teks ini? Jawab singkat, lalu beri arti sesuai konteks kalimat jika ada.'],['Jelaskan kalimatnya','Jelaskan maksud kalimat/teks ini dengan bahasa sederhana.'],['Contoh kalimat','Beri 3 contoh kalimat memakai kata/teks ini, lengkap dengan terjemahannya.'],['Sinonim & lawan kata','Apa sinonim dan lawan kata dari teks ini?'],['Asal kata','Apa asal-usul kata ini?']];
+CH=[['Arti & konteks','Jelaskan teks ini dengan format singkat. **Arti:** kelas kata dan arti utamanya. **Dalam kalimat ini:** arti kata itu sesuai konteks kalimat di buku. **Maksud kalimat:** penjelasan kalimatnya dengan bahasa sederhana. Jika tidak ada kalimat, cukup bagian Arti lalu beri satu contoh kalimat.'],['Jelaskan kalimatnya','Jelaskan maksud kalimat/teks ini dengan bahasa sederhana.'],['Contoh kalimat','Beri 3 contoh kalimat memakai kata/teks ini, lengkap dengan terjemahannya.'],['Sinonim & lawan kata','Apa sinonim dan lawan kata dari teks ini?'],['Asal kata','Apa asal-usul kata ini?']];
 md.innerHTML=`<div class="card"><div class="sh"><b>🤖 Tanya AI</b><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn" id="akey" aria-label="Pengaturan">⚙</button><button class="btn" id="ax">Tutup</button></span></div>${word?`<div class="ks" style="margin:10px 0 6px"><b>${esc(word)}</b>${sent?`<br><small>${esc(sent)}</small>`:''}</div>`:''}<div class="tps">${CH.map((c,i)=>`<button data-c="${i}">${c[0]}</button>`).join('')}</div><div id="achat" style="max-height:36vh;overflow:auto"></div><div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:6px"><input id="ain" placeholder="Tanya apa saja soal kata/kalimat ini…" style="margin:0"><button class="btn pri" id="asd">Kirim</button></div><div class="row" style="gap:6px;margin-top:8px"><a class="btn" id="agm" target="_blank" rel="noopener">Buka di Gemini</a><a class="btn" id="agg" target="_blank" rel="noopener">Cari di Google</a></div><small class="mut" style="display:block;margin-top:6px">Jawaban AI bisa keliru, cek lagi untuk hal penting.</small></div>`;
 document.body.append(md);const q=s=>md.querySelector(s),chat=q('#achat');let busy=0;
 let cur='';const cp=t=>{cur=t;const e=encodeURIComponent(t);q('#agm').href='https://gemini.google.com/app?q='+e;q('#agg').href='https://www.google.com/search?q='+e};q('#agm').onclick=()=>{try{navigator.clipboard.writeText(cur).then(()=>toast('Pertanyaan disalin, tempel di Gemini'),()=>{})}catch(e){}};cp((ctx?ctx+'\n\n':'')+'Apa artinya?');
@@ -1821,7 +1822,7 @@ md.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{const c=CH[+e.dataset.
 const go=()=>{const v=q('#ain').value.trim();if(!v)return;q('#ain').value='';send(v,v)};q('#asd').onclick=go;q('#ain').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}};
 q('#ax').onclick=()=>md.remove();md.onclick=e=>{if(e.target==md)md.remove()};
 q('#akey').onclick=()=>ask('Kunci API Pollinations (opsional, kosongkan jika tidak punya)',S.st.aik||'',v=>{S.st.aik=(v||'').trim();save();toast(S.st.aik?'Kunci disimpan':'Kunci dihapus')});
-if(word)chat.innerHTML='<div class="mut" style="padding:8px 0">Pilih pertanyaan di atas 👆 (jawaban yang sama disimpan, jadi tidak memakai jatah AI lagi).</div>'}
+if(word)send(CH[0][0],CH[0][1]);else chat.innerHTML='<div class="mut" style="padding:8px 0">Ketik pertanyaanmu di bawah, atau pilih salah satu di atas 👆</div>'}
 function kVocab(){const md=document.createElement('div');md.className='modal';const P=()=>{md.innerHTML=`<div class="card"><b>📒 Kosakataku</b>${S.vocab.length?S.vocab.map((v,i)=>`<div class="rk"><span style="flex:1;min-width:0"><b>${esc(v.w)}</b> <small>${esc(v.tr||'')}</small><br><small class="mut">${esc((v.d||'').slice(0,110))}${v.b?' · '+esc(v.b):''}</small></span><button class="btn" data-x="${i}">Hapus</button></div>`).join(''):'<p class="mut">Belum ada kata tersimpan. Di mode Kamus, ketuk “☆ Simpan kata”.</p>'}<div class="row" style="margin-top:10px"><button class="btn" id="vcl">Tutup</button></div></div>`;md.querySelector('#vcl').onclick=()=>{md.remove();if(tool=='k')opts()};md.querySelectorAll('[data-x]').forEach(e=>e.onclick=()=>{S.vocab.splice(+e.dataset.x,1);save();P()})};document.body.append(md);P()}
 
 
@@ -1930,7 +1931,7 @@ setTimeout(rescueUi,2500);window.__ok=1;
 /* ===== Offline: service worker + manifest asli (hanya jika dibuka lewat http/https; di APK tidak perlu) ===== */
 try{if(/^https?:$/.test(location.protocol)){
  const native=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
- if(!native&&'serviceWorker' in navigator)addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}});
+ if(!native&&'serviceWorker' in navigator){const reg=()=>{try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})}catch(e){}};if(document.readyState=='complete')reg();else addEventListener('load',reg)}
  fetch('manifest.webmanifest',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.icons){const l=document.getElementById('mf');if(l)l.href='manifest.webmanifest'}}).catch(()=>{});
 }}catch(e){}
 
