@@ -1,65 +1,73 @@
-/* Perpustakaanku – service worker (offline).
-   Taruh di folder yang SAMA dengan index.html. Hanya menyentuh cache berawalan "pk-app-".
-   Cache PDF milik aplikasi ("mbf-v1"), IndexedDB, dan localStorage TIDAK disentuh. */
-const VER = 'v1';
-const CACHE = 'pk-app-' + VER;
-const CDN_CACHE = 'pk-app-cdn-' + VER; /* mesin OCR (Tesseract) – tersimpan setelah dipakai sekali saat online */
-const CORE = ['./', './index.html', './manifest.webmanifest'];
-const CDN_HOSTS = ['cdn.jsdelivr.net', 'tessdata.projectnaptha.com'];
+/* Perpustakaanku — offline app shell for GitHub Pages */
+const CACHE_NAME = "perpustakaanku-shell-v1";
+const BASE_URL = self.registration.scope;
+const APP_URL = new URL("./", BASE_URL).href;
+const INDEX_URL = new URL("index.html", BASE_URL).href;
+const MANIFEST_URL = new URL("manifest.webmanifest", BASE_URL).href;
 
-self.addEventListener('install', e => {
-  e.waitUntil((async () => {
-    const c = await caches.open(CACHE);
-    /* satu per satu: kalau ada yang tidak ada (mis. manifest), instalasi tetap lanjut */
-    await Promise.all(CORE.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {})));
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll([APP_URL, INDEX_URL, MANIFEST_URL]);
     await self.skipWaiting();
   })());
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil((async () => {
-    const keep = [CACHE, CDN_CACHE];
-    const ks = await caches.keys();
-    await Promise.all(ks.filter(k => k.indexOf('pk-app-') === 0 && keep.indexOf(k) < 0).map(k => caches.delete(k)));
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(
+      names
+        .filter((name) => name.startsWith("perpustakaanku-shell-") && name !== CACHE_NAME)
+        .map((name) => caches.delete(name))
+    );
     await self.clients.claim();
   })());
 });
 
-const timeout = (p, ms) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); p.then(v => { clearTimeout(t); ok(v) }, x => { clearTimeout(t); no(x) }); });
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
 
-async function navigate(req) {
-  const c = await caches.open(CACHE);
-  try {
-    /* online: ambil versi terbaru (maks 4 dtk, kalau lambat pakai salinan tersimpan) */
-    const r = await timeout(fetch(req), 4000);
-    if (r && r.ok) { c.put(req.url.split('#')[0].split('?')[0], r.clone()).catch(() => {}); c.put('./', r.clone()).catch(() => {}) }
-    return r;
-  } catch (err) {
-    return (await c.match(req, { ignoreSearch: true })) || (await c.match('./')) || (await c.match('./index.html')) ||
-      new Response('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="font:16px sans-serif;padding:24px"><b>Sedang offline</b><p>Buka aplikasi ini sekali saat online supaya bisa dipakai tanpa internet.</p>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
-  }
-}
+  // Only cache same-origin GET requests that belong to this app's folder.
+  if (request.method !== "GET" || url.origin !== self.location.origin ||
+      !url.href.startsWith(BASE_URL)) return;
 
-async function swr(req, name) {
-  const c = await caches.open(name);
-  const hit = await c.match(req);
-  const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()).catch(() => {}); return r }).catch(() => null);
-  return hit || (await net) || Response.error();
-}
-
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const u = new URL(req.url);
-  if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
-  if (req.headers.has('range')) return; /* biarkan PDF/media berjalan normal */
-  if (u.origin === self.location.origin) {
-    if (u.pathname.indexOf('/__pdf/') === 0) return; /* kunci cache PDF aplikasi */
-    if (u.pathname.slice(-6) === 'sw.js') return;
-    if (req.mode === 'navigate') { e.respondWith(navigate(req)); return }
-    e.respondWith(swr(req, CACHE));
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put(INDEX_URL, response.clone()).catch(() => {});
+        }
+        return response;
+      } catch (_) {
+        return (await caches.match(request)) ||
+               (await caches.match(APP_URL)) ||
+               (await caches.match(INDEX_URL)) ||
+               new Response("Aplikasi belum tersimpan untuk penggunaan offline. Buka aplikasi sekali saat online.", {
+                 status: 503,
+                 headers: { "Content-Type": "text/plain; charset=utf-8" }
+               });
+      }
+    })());
     return;
   }
-  if (CDN_HOSTS.indexOf(u.hostname) >= 0) { e.respondWith(swr(req, CDN_CACHE)); return }
-  /* situs lain (pencarian buku, terjemahan, dll.): tidak diubah sama sekali */
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(request);
+      if (response && response.ok && response.type === "basic") {
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch (_) {
+      return new Response("", { status: 504, statusText: "Offline" });
+    }
+  })());
 });

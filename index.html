@@ -1931,7 +1931,7 @@ setTimeout(rescueUi,2500);window.__ok=1;
 /* ===== Offline: service worker + manifest asli (hanya jika dibuka lewat http/https; di APK tidak perlu) ===== */
 try{if(/^https?:$/.test(location.protocol)){
  const native=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
- if(!native&&'serviceWorker' in navigator){const reg=()=>{try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})}catch(e){}};if(document.readyState=='complete')reg();else addEventListener('load',reg)}
+ if(!native&&'serviceWorker' in navigator)addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}});
  fetch('manifest.webmanifest',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.icons){const l=document.getElementById('mf');if(l)l.href='manifest.webmanifest'}}).catch(()=>{});
 }}catch(e){}
 
